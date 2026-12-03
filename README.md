@@ -1,5 +1,9 @@
 # Token Launch Radar v2
 
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/chouuu12/token-launch-radar-20261125/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/chouuu12/token-launch-radar-20261125/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+
 Entry 2 for the [make.fun "Build the best token launch radar" bounty](https://make.fun/competitions/token-radar-01) (`token-radar-01`).
 
 ## What it does
