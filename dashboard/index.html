@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Token Launch Radar — every pre-token protocol, ranked by fitted implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Every protocol that records no token yet, ranked by what its launch would be worth — fitted on the market, validated out of sample.</p>
+  </div>
+  <div class="badges" id="badges"></div>
+</header>
+<main>
+  <section class="card" id="model-card">
+    <h2>How the value is fitted — and checked</h2>
+    <p class="fine">The model learns <code>log(market cap / TVL) = b0 + b1 · growth + b2 · log(age) + b3 · log(TVL)</code> from the <span id="train-n"></span> protocols whose token already trades, then applies it to the <span id="pre-n"></span> launch candidates that record no token. No protocol name is ever special-cased. Every term below was tested out of sample before it was trusted.</p>
+    <div id="validation"></div>
+  </section>
+  <section class="card" id="board-card">
+    <h2>The board</h2>
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+      <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+      <label class="chk"><input id="watch" type="checkbox"> Watchlist only (40)</label>
+      <select id="sort" aria-label="Sort by">
+        <option value="rank">Sort: implied value</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="growth">Sort: 7-day growth</option>
+        <option value="age">Sort: age</option>
+      </select>
+    </div>
+    <p class="fine" id="count"></p>
+    <table id="board">
+      <thead><tr><th>#</th><th>Protocol</th><th>Category</th><th>Chains</th><th>TVL</th><th>7d</th><th>Age</th><th>Implied value</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section class="card" id="detail-card">
+    <h2>Protocol detail</h2>
+    <div id="detail"><p class="fine">Click any row to see its farm plan and the model’s working for that protocol.</p></div>
+  </section>
+  <section class="card">
+    <h2>Set aside — not launch candidates</h2>
+    <p class="fine">These <span id="setaside-n"></span> protocols record no token, but the snapshot’s own rule keeps them off a launch board: they are wrapped, staked or bridged products of a token that already trades, versioned copies, or exchanges. Their fitted value is shown, so nothing is hidden — they are simply not ranked as launches.</p>
+    <table id="setaside">
+      <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Fitted value</th><th>Why set aside</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>Already has a token — set apart, never ranked</h2>
+    <p class="fine">These protocols’ tokens already trade, so their market caps are the market’s own values. They train the model; they are not on the board.</p>
+    <table id="live">
+      <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>Mcap / TVL</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+  <footer class="fine">Data: DefiLlama snapshot <span id="asof"></span> · <span id="src"></span> · Watchlist floor $50,000,000 · Implied values are this radar’s own claim, never a promise of a launch. A protocol “records no token” when DefiLlama records none for it — that is not proof it has none.</footer>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
